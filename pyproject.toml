@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evofox-play2-companion"
+version = "1.0.0"
+description = "Windows companion app for the EvoFox Play 2 controller: battery/charging monitor, Light Bar studio, and gamepad/KB+M layout remapper."
+requires-python = ">=3.11"
+dependencies = [
+    "customtkinter>=5.2.0",
+    "hidapi>=0.14.0",
+    "pillow>=10.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
