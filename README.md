@@ -78,7 +78,7 @@
 
 ### Setup & Run
 ```powershell
-git clone https://github.com/Anmoltripathi230/evofox-play2-companion.git
+git clone https://github.com/RE4PERB0Y/evofox-play2-companion.git
 cd evofox-play2-companion
 
 python -m venv .venv
