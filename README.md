@@ -56,7 +56,7 @@
 
 ## Installation (Windows)
 
-1. Download **`EvoFoxPlay2CompanionSetup.exe`** (traditional Windows Setup Wizard) or **`EvoFoxPlay2Companion.exe`** (portable single-file executable) from the **[Releases](../../releases/latest)** page.
+1. Download **`EvoFoxPlay2CompanionSetup.exe`** from the **[Releases](../../releases/latest)** page.
 2. Run **`EvoFoxPlay2CompanionSetup.exe`** and follow the setup wizard:
    - Choose install location, Desktop / Start Menu shortcuts, and optionally install the bundled **ViGEmBus Virtual Gamepad Driver** (recommended if you want virtual Xbox 360 / DS4 controller remapping in games).
 3. Launch **EvoFox Play 2 Companion** from the Start Menu or Desktop.
