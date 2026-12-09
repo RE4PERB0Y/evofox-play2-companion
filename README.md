@@ -18,7 +18,24 @@
 
 ---
 
-## Features
+## What This Application Offers
+
+The **Amkette EvoFox Play 2** does not ship with an official Windows companion utility. **EvoFox Play 2 Companion** fills that gap by giving Windows 10/11 users one lightweight app to monitor, customize, test, and remap their controller over both **Bluetooth** and **USB-C**:
+
+| What You Can Do | How It Helps You |
+| :--- | :--- |
+| **Check Battery & Charging Live** | See exact battery percentage (`0–100%`), active USB-C charging status, estimated remaining hours (based on the 800 mAh / ~10h spec), and optional charging/low-battery LED alerts — stabilized against raw voltage flicker. |
+| **Customize the RGB Light Bar** | Set any custom RGB color, pick from quick swatches, adjust brightness & animation speed, or switch between **Static**, **Breathing**, **Rainbow Cycle**, **Battery Indicator**, **Button Reactive**, and **Off** modes. |
+| **Play Any PC Game (Xbox 360 / DS4 Mode)** | Emulate a virtual **Xbox 360** or **DualShock 4** controller via ViGEmBus so games without native PlayStation support recognize every button, trigger, and stick cleanly. |
+| **Customize Your Gamepad Layout** | Remap any face button, D-pad, shoulder, touchpad click, or stick click; swap **L1 ↔ L2** / **R1 ↔ R2** or sticks; tune radial deadzones & stick sensitivity; and enable **Hair-Trigger** instant pulls for shooters. |
+| **Use Your Controller as a Mouse & Remote** | Bind buttons to keyboard keys, media controls (Play/Pause, Volume), or mouse clicks — and toggle **Right Stick → Mouse Cursor** with zero extra drivers required. |
+| **Save & Switch Profiles Instantly** | Includes 5 ready-to-use presets (*Default Xbox 360*, *Native DS4*, *FPS Shooter*, *Swapped Face Buttons*, *Desktop Mouse & Media Remote*) plus custom profile creation saved locally. |
+| **Live Controller Tester & Diagnostics** | Watch every stick deflection, analog trigger pull, button press, and live Light Bar color in real time, plus run 1-click vibration motor and Light Bar flash tests. |
+| **Traditional Windows Setup Installer** | Install via a standard Windows Setup Wizard (`EvoFoxPlay2CompanionSetup.exe`) with Desktop/Start Menu shortcuts, Windows Apps & Features uninstaller, and optional bundled **ViGEmBus** driver setup. |
+
+---
+
+## Under the Hood (Technical Features)
 
 - **Battery & USB-C Charging Monitor**
   - Reads DualShock 4 HID input reports over **Bluetooth (`0x11` extended reports)** and **USB (`0x01`)**, plus fallback **XInput** detection.
