@@ -86,6 +86,36 @@ The **Amkette EvoFox Play 2** does not ship with an official Windows companion u
 
 ---
 
+## How to Use
+
+1. **Connect Your Controller**
+   - Launch **EvoFox Play 2 Companion**.
+   - Pair over Bluetooth (`Home + Share`) or plug in via USB-C. The top-right badge will switch from `Disconnected` to `Bluetooth (DS4)`, `USB Wired (DS4)`, or `USB Wired (XInput)`.
+   - If you have multiple controllers connected, pick the specific one from the top dropdown or click **Rescan**.
+
+2. **Check Battery & Charging (`Charging & Connection` Tab)**
+   - View the live battery percentage (`0–100%`), charging bolt indicator (`⚡ Charging`), and estimated remaining playtime in the top-left card.
+   - Optionally toggle **Pulse Amber Light Bar while actively charging** or **Flash Red Light Bar below 15%**.
+   - Use **Test Vibration (1s)** or **Flash Light Bar** to verify hardware communication anytime.
+
+3. **Customize the Light Bar (`Light Bar Studio` Tab)**
+   - Pick an effect mode: **Static**, **Breathing**, **Rainbow**, **Battery Indicator**, **Button Reactive**, or **Off**.
+   - Click a quick color preset or drag the **Red / Green / Blue**, **Brightness %**, and **Effect Speed** sliders — the live controller preview and your physical Light Bar update in real time.
+   - Click **Save Color to Profile** to remember your look. *(Note: stop DS4Windows if it is running simultaneously so both apps don't compete for the Light Bar LED.)*
+
+4. **Customize Gamepad Layout & Keyboard/Mouse Mapping (`Gamepad Layout & Remap` Tab)**
+   - **Virtual Controller Mode:** Choose `Virtual Xbox 360 (ViGEm)` (recommended for PC games) or `Virtual DualShock 4 (ViGEm)`. If the top bar shows `ViGEmBus Missing`, click **Install ViGEmBus** once to install the bundled driver.
+   - **Swap & Tune:** Toggle `Swap L1 ↔ L2`, `Swap R1 ↔ R2`, `Swap L/R Sticks`, `L2/R2 Hair-Trigger`, and adjust stick deadzones & sensitivity curves.
+   - **Remap Buttons & KB/M:** Use the per-button table to remap any physical button to another controller button and/or trigger a keyboard key, media control, or mouse click. Enable **Right Stick → Mouse** to control your desktop cursor with the controller.
+   - Click **Save** or **New / Save As** to store custom profiles per game.
+
+5. **Minimize to System Tray ("Show hidden icons")**
+   - Keep **Minimize to System Tray** enabled (default) in the **Charging & Connection** tab.
+   - Clicking the window's **Minimize (`—`)** button tucks the app cleanly into the Windows taskbar **Show hidden icons (`^`)** area while keeping your active profile, Light Bar effect, and remapping running in the background.
+   - Click the tray icon to restore the window, or right-click it to check live battery status, turn off the Light Bar, or exit completely.
+
+---
+
 ## Building from Source
 
 ### Prerequisites
@@ -99,7 +129,7 @@ git clone https://github.com/RE4PERB0Y/evofox-play2-companion.git
 cd evofox-play2-companion
 
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install customtkinter hidapi pillow pytest pyinstaller
+.\.venv\Scripts\python.exe -m pip install customtkinter hidapi pillow pystray pytest pyinstaller
 # Install vgamepad without blocking on its interactive MSI prompt:
 $env:VGAMEPAD_SKIP_VIGEMBUS_INSTALL = "true"
 .\.venv\Scripts\python.exe -m pip install --no-build-isolation vgamepad
@@ -148,6 +178,7 @@ evofox-play2-companion/
 │   ├── main.py                        # Entry point
 │   └── ui/
 │       ├── app.py                     # Main CustomTkinter GUI
+│       ├── tray.py                    # Windows system tray minimize/restore controller
 │       └── visualizer.py              # Live 2D controller & Light Bar canvas
 ├── tests/
 │   ├── test_installer.py

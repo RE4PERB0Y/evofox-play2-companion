@@ -29,6 +29,7 @@ from ..models import (
     VirtualOutputMode,
 )
 from ..profiles import ProfileStore
+from .tray import SystemTrayController
 from .visualizer import ControllerVisualizer
 
 ctk.set_appearance_mode("dark")
@@ -74,6 +75,9 @@ class EvoFoxCompanionApp(ctk.CTk):
         self._devices: List[DetectedDevice] = []
         self._device_label_to_id: Dict[str, Optional[str]] = {"Auto-Detect Best Controller": None}
         self._start_time = time.monotonic()
+        self._minimize_to_tray = True
+        self._restoring = False
+        self._is_hidden_to_tray = False
 
         self.manager = ControllerManager(
             on_state=self._on_controller_state,
@@ -83,12 +87,20 @@ class EvoFoxCompanionApp(ctk.CTk):
         self.mapper.ensure_vigem_loaded()
         self.manager.set_lightbar_config(self.active_profile.lightbar)
 
+        self.tray = SystemTrayController(
+            on_restore=lambda: self.after(0, self._restore_from_tray),
+            on_exit=lambda: self.after(0, self._on_close),
+            on_lightbar_off=lambda: self.after(0, self._turn_off_lightbar),
+            get_status_text=self._get_tray_status_text,
+        )
+
         self._build_ui()
         self._load_profile_into_widgets(self.active_profile)
         self._refresh_vigem_badge()
         self._refresh_device_dropdown(scan_devices())
 
         self.manager.start()
+        self.bind("<Unmap>", self._on_window_unmap)
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self.after(30, self._ui_tick)
 
@@ -278,7 +290,15 @@ class EvoFoxCompanionApp(ctk.CTk):
             text="Flash Red Light Bar when battery drops to 15% or lower",
             command=self._on_lightbar_changed,
         )
-        self.sw_low_bat_flash.pack(anchor="w", padx=16, pady=(6, 16))
+        self.sw_low_bat_flash.pack(anchor="w", padx=16, pady=6)
+
+        self.sw_minimize_tray = ctk.CTkSwitch(
+            alert_card,
+            text="Minimize to System Tray (Show hidden icons) instead of taskbar",
+            command=self._on_minimize_tray_toggled,
+        )
+        self.sw_minimize_tray.select()
+        self.sw_minimize_tray.pack(anchor="w", padx=16, pady=(6, 16))
 
         # EvoFox Play 2 Power & Pairing Guide
         guide_card = ctk.CTkFrame(scroll, fg_color="#1B2230", corner_radius=10)
@@ -756,9 +776,54 @@ class EvoFoxCompanionApp(ctk.CTk):
             self.bat_status_label.configure(text="No EvoFox Play 2 controller detected. Plug in USB-C or pair via Bluetooth (Home + Share).")
             self.device_info_label.configure(text="VID: ----  PID: ----  |  Packets: 0")
 
+        if self._is_hidden_to_tray:
+            self.tray.update_tooltip(f"EvoFox Play 2 Companion — {self._get_tray_status_text()}")
+
         self.after(33, self._ui_tick)
 
+    def _get_tray_status_text(self) -> str:
+        with self._state_lock:
+            st = self._latest_state
+        if not st.connected:
+            return "Controller: Disconnected"
+        if st.battery_percent is not None:
+            chg = " (Charging)" if st.is_charging else ""
+            return f"Battery: {st.battery_percent}%{chg} • {st.mode.value}"
+        return f"Connected • {st.mode.value}"
+
+    def _on_minimize_tray_toggled(self) -> None:
+        self._minimize_to_tray = bool(self.sw_minimize_tray.get())
+
+    def _on_window_unmap(self, event) -> None:
+        if (
+            event.widget is self
+            and self._minimize_to_tray
+            and not self._restoring
+            and not self._is_hidden_to_tray
+            and self.state() == "iconic"
+        ):
+            self.after(10, self._hide_to_tray)
+
+    def _hide_to_tray(self) -> None:
+        if self._restoring or self.state() != "iconic":
+            return
+        self._is_hidden_to_tray = True
+        self.withdraw()
+        self.tray.show()
+        self.tray.update_tooltip(f"EvoFox Play 2 Companion — {self._get_tray_status_text()}")
+
+    def _restore_from_tray(self) -> None:
+        self._restoring = True
+        self._is_hidden_to_tray = False
+        self.tray.hide()
+        self.deiconify()
+        self.state("normal")
+        self.lift()
+        self.focus_force()
+        self.after(200, lambda: setattr(self, "_restoring", False))
+
     def _on_close(self) -> None:
+        self.tray.stop()
         self.manager.stop()
         self.mapper.release_virtual_device()
         self.destroy()

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from installer.make_icon import generate_icon
 from installer.setup_wizard import install_application
+from evofox_companion.ui.tray import SystemTrayController, load_tray_icon_image
 
 
 def test_generate_icon(tmp_path: Path) -> None:
@@ -38,3 +39,17 @@ def test_install_application_creates_files_and_uninstaller(tmp_path: Path) -> No
     bat_text = uninstall_bat.read_text(encoding="utf-8")
     assert "EvoFoxPlay2Companion.exe" in bat_text
     assert str(install_dir) in bat_text
+
+
+def test_tray_icon_image_and_controller() -> None:
+    img = load_tray_icon_image()
+    assert img.size == (64, 64)
+
+    tray = SystemTrayController(
+        on_restore=lambda: None,
+        on_exit=lambda: None,
+        on_lightbar_off=lambda: None,
+        get_status_text=lambda: "Battery: 81% (Charging)",
+    )
+    menu = tray._build_menu()
+    assert menu is not None
